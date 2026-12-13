@@ -2,7 +2,7 @@
 
 **Status**: Default-OFF. This fragment is bundled with the toolkit but is NOT auto-imported into your CLAUDE.md. See "How to opt in" at the bottom of this file.
 
-**What this is**: 23 declarative rules — one per toolkit command except `/setup` — that tell Claude when to *suggest* the right command at the moment the user is about to take an action that the command would improve. Each rule fires on observable conversational signals in the current turn; flip conditions are stateless. **No router, no observer, no always-active agent.** This is the declarative path; a runtime market-style variant is gated behind the falsifiable pilot test at the end of this file.
+**What this is**: 24 declarative rules — one per toolkit command except `/setup` — that tell Claude when to *suggest* the right command at the moment the user is about to take an action that the command would improve. Each rule fires on observable conversational signals in the current turn; flip conditions are stateless. **No router, no observer, no always-active agent.** This is the declarative path; a runtime market-style variant is gated behind the falsifiable pilot test at the end of this file.
 
 **Why this exists**: Krishnan (2026), "Why Coase Needs Hayek," empirically showed that hub-spoke smart-routing of agentic tasks costs ~4× more than solo agents AND can lose on quality (6.7 vs. 7.2/7.2 across 15 tasks). A runtime always-active suggestion agent IS hub-spoke. This fragment achieves the same suggestion goal via static, declarative rules that Claude reads from CLAUDE.md once per session — no runtime cost, no central agent.
 
@@ -208,6 +208,13 @@ Both Gate tests are required. Action-divergence is the necessary condition (no p
 - **Gate**: The task is finished, with a result on disk, and its steps would recur in roughly the same shape.
 - **Anti-trigger**: A one-time task; OR almost every step was a judgment call; OR a skill for this task already exists.
 - **Failure mode caught**: The same multi-step task rebuilt from memory each time, with a different step forgotten each time.
+
+### 24. /clock
+
+- **Observable**: The user states a time limit for the work ("we have 20 minutes"), or says how much session or weekly usage or time is left, or asks which model to use for the time that remains.
+- **Gate**: A time limit or a usage figure is stated, and the work in view is larger than that time comfortably holds, or the user is choosing a model.
+- **Anti-trigger**: A single quick question with no deadline; OR the user has already chosen the model and the box for this turn.
+- **Failure mode caught**: Three half-built things when the time runs out, or a weekly limit spent before the work is done, or usage left unspent at a reset.
 
 ---
 

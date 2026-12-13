@@ -14,7 +14,7 @@ PhD students, early-career researchers, faculty advisors, and instructors produc
 
 ## What is in the toolkit
 
-Twenty-four Claude Code slash commands, organized by workflow phase:
+Twenty-five Claude Code slash commands, organized by workflow phase:
 
 - Setup: /setup (asks about your workspace and writes ~/.claude/toolkit-config.md, which the other commands read)
 - Planning: /pcv (structured plan-construct-verify), /quick-ten (the few questions that change a build, asked before it), /coa (multi-perspective adversarial review), /pace (paired-agent verified deliverables)
@@ -25,6 +25,7 @@ Twenty-four Claude Code slash commands, organized by workflow phase:
 - Meetings and work lists: /meeting-breakdown (a transcript broken into a per-domain plan), /list-maker (a numbered work list whose numbers never change), /step-by-step (one item at a time, nothing skipped)
 - Observation: /run-log (longitudinal command performance), /daily-summary (per-day capture), /weekly-summary (aggregated review)
 - Bootstrap: /startup (multi-workstream state briefing), /help
+- Time and usage: /clock (a hard time box that refuses work it cannot finish, and a usage pacer that says which model to run for the 5-hour and 7-day limits left)
 
 Also included: four optional hooks, copied by install.sh --hooks and never registered (python3 scripts/register_hooks.py prints the settings entries): a usage counter (scripts/usage_counts.py reports its counts), a token-budget warning, a summary-folder note, and a guard against writes to the files your config names (it holds no list of its own). Companion tool, released separately: captioner (alt text for PowerPoint images), https://github.com/jbenhart44/captioner.
 

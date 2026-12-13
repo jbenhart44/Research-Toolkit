@@ -1,6 +1,6 @@
 # Research Amp Toolkit — Usage Guide
 
-The 24 commands in this toolkit work best as a system, not as isolated tools. This guide gets you from "just installed" to productive in under 10 minutes.
+The 25 commands in this toolkit work best as a system, not as isolated tools. This guide gets you from "just installed" to productive in under 10 minutes.
 
 ---
 

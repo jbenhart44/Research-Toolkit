@@ -5,7 +5,7 @@ description: Socratic triage — ask 0-1 clarifying questions, then recommend 1-
 
 # /help — Socratic Triage for the Research Amp Toolkit
 
-> **When to use**: You're stuck and not sure which of the toolkit's 24 commands fits your situation. Describe it in one line; /help asks a clarifying question if needed and points you to the right command(s). For the paradox-of-choice problem at 11pm on a Pro plan.
+> **When to use**: You're stuck and not sure which of the toolkit's 25 commands fits your situation. Describe it in one line; /help asks a clarifying question if needed and points you to the right command(s). For the paradox-of-choice problem at 11pm on a Pro plan.
 
 A triage tool. `/help` recommends commands — it does NOT execute them. The student runs the recommended command themselves. This preserves the "you think, tools amplify" contract of the Research Amp Toolkit.
 
@@ -35,7 +35,7 @@ A triage tool. `/help` recommends commands — it does NOT execute them. The stu
 
 **Shape B**: exactly ONE question. The test: *if the answer doesn't change which command I recommend, don't ask it.* Bad: "tell me more." Good: "are you WRITING the paper, or READING it to cite from?"
 
-**Shape C**: offer a 4-option scaffold menu (Hick's Law: 4 options = log2(4) = 2 bits against log2(24) ≈ 4.6 bits for the full 24-command list, so less than half the decision load; it also fits within the Miller-under-stress ceiling of 5 chunks).
+**Shape C**: offer a 4-option scaffold menu (Hick's Law: 4 options = log2(4) = 2 bits against log2(25) ≈ 4.6 bits for the full 25-command list, so less than half the decision load; it also fits within the Miller-under-stress ceiling of 5 chunks).
 
 ```
 What are you trying to do? Pick the closest:
@@ -132,6 +132,7 @@ Grouped by problem-shape:
 - `/meeting-breakdown` — turn a meeting transcript into a plan per domain, with the decisions and deferrals in each *(a skill, full install only)*
 - `/list-maker` — turn a transcript into a numbered work list whose numbers never change *(a skill, full install only)*
 - `/step-by-step` — walk what a session changed one item at a time, or work a `/list-maker` list one item per turn *(a skill, full install only)*
+- `/clock` — work inside a hard time box, and pick which model to run for the 5-hour and weekly usage left *(a skill, full install only)*
 
 **Content** (produce something):
 - `/quarto` — slide deck from notes

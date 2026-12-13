@@ -1,0 +1,12 @@
+{
+  "retrieved": "2026-12-13",
+  "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "table": "Model pricing, Output column",
+  "output_usd_per_mtok": {
+    "fable": 40.0,
+    "opus": 20.0,
+    "sonnet": 10.0,
+    "haiku": 2.5
+  },
+  "note": "Haiku 5.5 is $0.50 per MTok output for prompts up to 100,000 tokens and $2.50 over; a Claude Code session passes 100,000 tokens early, so the higher price is used. These prices are only a PRIOR: Anthropic does not publish how the 5-hour and 7-day limits meter each model, and measured rates replace these once the status-line logger has recorded enough work. Update this file, and its retrieved date, when the pricing page changes."
+}
