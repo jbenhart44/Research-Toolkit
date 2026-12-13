@@ -14,6 +14,7 @@
     "list-maker": {"fit": "limited", "note": "Paste a transcript. It writes the numbered, tiered list. It cannot keep the ledger file, so save the list it gives you and paste it back next time to keep the numbers."},
     "step-by-step": {"fit": "limited", "note": "Paste the list of changes (for example the output of git log --oneline) or a numbered work list. It walks it one item per turn and tracks which items are left."},
     "meeting-breakdown": {"fit": "limited", "note": "Paste the transcript. One chatbot plays the five agents in turn, so the review steps are not independent. It writes the per-domain plan in the chat rather than beside the transcript."},
+    "clock": {"fit": "limited", "note": "Paste how much of each usage limit is used and how long until each resets. It works out which model the time left can afford, in the chat. It cannot read the limits itself, run the script or measure real burn rates, so every answer rests on list-price ratios and says so."},
     "setup": {"fit": "none", "note": "It writes the Claude Code config file the other commands read."},
     "startup": {"fit": "none", "note": "It reads your project's summaries and git history on disk."},
     "daily-summary": {"fit": "none", "note": "It builds the summary from your git history and the files the session changed."},
