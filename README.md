@@ -6,7 +6,7 @@
 
 > *Every empirical value cites a file on disk. Every claim survives `grep`. Dissertation-grade, not vibe-grade.*
 
-24 Claude Code commands that amplify your work. The tools don't think — they verify, structure, and document. You bring the signal.
+25 Claude Code commands that amplify your work. The tools don't think — they verify, structure, and document. You bring the signal.
 
 > **Status: v2.0.** Maintained by one author; issues and pull requests are answered best-effort. Every push runs the test suite in CI on Linux and macOS.
 
@@ -82,7 +82,7 @@ Upgrading from an earlier version? Re-run `install.sh` from the new checkout. Be
 - **Three commands are renamed**: `/dailysummary` is `/daily-summary`, `/weekly-summary` replaces `/weeklysummary`, and `/run-log` replaces `/runlog`. For this release the old names stay installed as one-line pointers that tell you the new name; they go in the next release.
 - **Run `/setup` again** so it writes `model_transcriber` (page transcription runs on Haiku, with two readers, on smaller plans).
 - The installer copies five `/coa` seat agents to `~/.claude/agents/` (a file of the same name is backed up first, as `<name>.md.bak`), plus three add-on seats with `--addon-seats`, and puts skill backups in `~/.claude/toolkit-backups/`, not in `~/.claude/skills/`.
-- The full install adds `/acquire` and seven skills (`/quick-ten`, `/guard-hook`, `/bulletproof`, `/list-maker`, `/step-by-step`, `/automate`, `/meeting-breakdown`), and every install copies `acquire.py` and `check_transcription.py` to `~/.claude/toolkit/scripts/`.
+- The full install adds `/acquire` and eight skills (`/quick-ten`, `/guard-hook`, `/bulletproof`, `/list-maker`, `/step-by-step`, `/automate`, `/meeting-breakdown`, `/clock`), and every install copies `acquire.py` and `check_transcription.py` to `~/.claude/toolkit/scripts/`.
 - `--hooks` copies four hooks and registers none. The token-budget and summary-folder hooks you may have registered are Python behind the same `.sh` names, so a registration keeps working.
 - Two new tools stay in the clone for you to run: `scripts/agent_stalls.py` (a ledger of subagent stalls) and `scripts/headless_agent.py` (a stalled agent's prompt rerun as a restricted headless session).
 
@@ -134,6 +134,7 @@ If the expected output matches, your install is working. See `tests/README.md` f
 | **/run-log** | Renders a longitudinal table of recent toolkit runs — convergence, tokens, outcomes — from local CSVs |
 | **/meeting-breakdown** | Breaks a meeting transcript into a per-domain plan (decisions, next steps, deferrals in each domain) with a five-agent PACE-style run. A skill; installed by the full install |
 | **/list-maker** | Turns a transcript into a numbered, tiered work list whose numbers never change, so "we're on number 14" still means the same item next month. A skill; installed by the full install |
+| **/clock** | Works inside a hard time box that refuses work it cannot finish, and paces the 5-hour and 7-day usage limits: it says which model to run for the time left, spending surplus usage before a reset or stepping down so usage lasts. A skill; installed by the full install |
 | **/step-by-step** | One item at a time: walks a git-derived list of what a session changed and refuses to call the walkthrough done while an item is unexplained, or works a `/list-maker` list one item per turn. A skill; installed by the full install |
 
 ### Content Layer
@@ -152,7 +153,7 @@ If the expected output matches, your install is working. See `tests/README.md` f
 
 ### Which model runs each agent
 
-Of the 24 commands, nine start subagents (the six in v2.1.0, `/quick-ten` when it convenes a council, `/acquire` when a PDF is a scanned image, and `/meeting-breakdown`). Each one names the model it requests on the call itself, instead of inheriting your session's model, and `tests/check_models.py` fails the build if one does not. The table is `shared/model-roles.json`; this copy is generated from it.
+Of the 25 commands, nine start subagents (the six in v2.1.0, `/quick-ten` when it convenes a council, `/acquire` when a PDF is a scanned image, and `/meeting-breakdown`). Each one names the model it requests on the call itself, instead of inheriting your session's model, and `tests/check_models.py` fails the build if one does not. The table is `shared/model-roles.json`; this copy is generated from it.
 
 <!-- BEGIN GENERATED: role-table -->
 | Role | Where it runs | `pro`, `team-standard`, `unknown` | `max5x`, `max20x`, `team-premium`, `enterprise`, `api`, `cloud` |
@@ -169,7 +170,7 @@ The columns are the account `/setup` records. They are the toolkit's cost policy
 
 ### Companion tool: captioner
 
-[**captioner**](https://github.com/jbenhart44/captioner) ([landing page](https://jbenhart44.github.io/captioner/)) is a separate Claude Code skill by the same author: it adds a subject-identifying caption under every picture in a PowerPoint deck and can write screen-reader alt-text for images that lack it. It lives in its own repository, which is its source of truth, and installs on its own. It is not counted among the 24 commands above.
+[**captioner**](https://github.com/jbenhart44/captioner) ([landing page](https://jbenhart44.github.io/captioner/)) is a separate Claude Code skill by the same author: it adds a subject-identifying caption under every picture in a PowerPoint deck and can write screen-reader alt-text for images that lack it. It lives in its own repository, which is its source of truth, and installs on its own. It is not counted among the 25 commands above.
 
 ---
 
@@ -203,7 +204,7 @@ A declarative CLAUDE.md fragment is bundled at `shared/proactive_fragment.md`, w
 | Path | What it holds |
 |---|---|
 | `shared/commands/` | 16 slash command definitions (one per command); the skills and `/pcv` make up the rest of the count |
-| `shared/skills/` | Skills, installed to `~/.claude/skills/` by the full install: `/quick-ten`, `/guard-hook`, `/bulletproof`, `/list-maker`, `/step-by-step`, `/automate`, `/meeting-breakdown` (each skill's self-test and mutation check stay in the clone) |
+| `shared/skills/` | Skills, installed to `~/.claude/skills/` by the full install: `/quick-ten`, `/guard-hook`, `/bulletproof`, `/list-maker`, `/step-by-step`, `/automate`, `/meeting-breakdown`, `/clock` (each skill's self-test and mutation check stay in the clone) |
 | `coa/agents/` | The `/coa` council seats, installed to `~/.claude/agents/` by every install: `coa-skeptic`, `coa-practitioner`, `coa-economist`, `coa-advocate`, `coa-end-user`. `coa/agents/addon/` holds three add-on seats that `bash install.sh --addon-seats` adds: `coa-historian`, `coa-editor`, `coa-paper-reviewer`. Each holds its seat's lens, so `/coa` sends it only the question; a seat for your own field is a persona file in `coa/personas/` |
 | `scripts/` | Helpers called by commands (`emit_run_report.py` for run reports, `check_coa_evidence_paths.py` for `/coa` briefs, `acquire.py` for `/acquire`), tools you run yourself (`usage_counts.py`, `register_hooks.py`, `check_heading_collisions.py`, `check_scratchpad_leak.py`, `agent_stalls.py`, `headless_agent.py`) — see `scripts/README.md` |
 | `tests/` | The release gates and their mutation checks; `tests/smoke/` holds fixtures for each command — see `tests/README.md` |

@@ -5,7 +5,7 @@
 
 ## What This File Does
 
-When you give this file to Claude Code, it installs the full 24-command
+When you give this file to Claude Code, it installs the full 25-command
 research toolkit: setup (/setup), structured planning (PCV, quick-ten),
 verification (CoA, PACE, audit, acquire, review, bulletproof, guard-hook),
 workflow automation (startup, daily-summary, weekly-summary, commit, simplify,

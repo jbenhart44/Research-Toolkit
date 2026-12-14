@@ -12,7 +12,7 @@ authors:
 repository-code: "https://github.com/jbenhart44/Research-Toolkit"
 url: "https://jbenhart44.github.io/toolkit/"
 abstract: >
-  Verification-first agent engineering for Claude Code: 24 Claude Code
+  Verification-first agent engineering for Claude Code: 25 Claude Code
   commands for AI-assisted research — setup (/setup), planning (/quick-ten),
   verification (/pcv, /pace, /coa, /audit, /acquire, /bulletproof,
   /guard-hook), workflow bookkeeping (/startup, /daily-summary, /weekly-summary,

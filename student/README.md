@@ -1,6 +1,6 @@
 # Student Toolkit
 
-The full 24-command Research Amp Toolkit: structured planning, verification, documentation, and workflow automation, as its author uses them in PhD research.
+The full 25-command Research Amp Toolkit: structured planning, verification, documentation, and workflow automation, as its author uses them in PhD research.
 
 ## Installation
 
